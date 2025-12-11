@@ -7,22 +7,34 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <h1>To-Do List</h1>
 
     <div id="todoContainer">
-        <button onclick="openModal()">Add To-Do</button>
+        <button class="btn-add" onclick="openModal()">Add To-Do</button>
+
         <p id="emptyState">Belum ada to-do.</p>
         <ul id="todoList"></ul>
     </div>
 
-    <!-- Modal -->
+    <!-- Modal Tambah/Edit -->
     <div id="modal">
         <div id="modalContent">
             <h3>Tambah To-Do</h3>
             <input id="todoInput" type="text" placeholder="Nama to-do" />
-            <br/><br/>
-            <button onclick="addTodo()">Tambah</button>
-            <button onclick="closeModal()">Batal</button>
+            <div class="modal-btn-area">
+                <button class="btn-cancel" onclick="closeModal()">Batal</button>
+                <button class="btn-save" onclick="saveTodo()">Simpan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Detail -->
+    <div id="detailModal">
+        <div id="detailContent">
+            <h3>Detail To-Do</h3>
+            <p id="detailText"></p>
+            <button class="btn-close" onclick="closeDetail()">Tutup</button>
         </div>
     </div>
 
